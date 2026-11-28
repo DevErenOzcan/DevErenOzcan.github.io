@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://*.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Agentlar ve güvenlik · Arşiv</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/ortak/style.css"></head><body>
+<div class="wrap chatwrap">
+  <nav class="topnav" id="pnav"></nav>
+  <header class="chead"><h1>Agentlar ve güvenlik</h1></header>
+  <section class="card">
+    <h2>Okuyan agentlar (MCP)</h2>
+    <p class="note">Claude Code, claude.ai ya da başka bir MCP istemcisine bu adresi ekle. İlk bağlantıda tarayıcı açılır, burada passkey ile onay verirsin. Bu agentlar yalnız okur.</p>
+    <div class="secret" id="mcpurl"></div>
+    <p class="note">Claude Code: <span class="mono" id="mcpcmd"></span><br>claude.ai: Ayarlar &gt; Bağlayıcılar &gt; Özel bağlayıcı ekle, adres olarak yukarıdakini yaz.</p>
+  </section>
+  <section class="card">
+    <h2>Agentlar ve tokenler</h2>
+    <p class="note">Senkron aracı ve şirket bilgisayarı <b>write</b> yetkili bir tokenle gönderir. MCP ile onay verdiğin agentlar da burada listelenir.</p>
+    <div class="tblwrap"><table class="tbl" id="agents"></table></div>
+    <h3>Yeni token</h3>
+    <div class="row">
+      <input class="txt" id="aname" placeholder="Ad, ör. senkron aracı" maxlength="60" aria-label="Agent adı">
+      <select class="txt" id="ascope" aria-label="Yetki"><option value="write">write (gönderim)</option><option value="read">read (okuma)</option><option value="read write">read + write</option></select>
+      <select class="txt" id="adays" aria-label="Süre"><option value="90">90 gün</option><option value="180">180 gün</option><option value="365">365 gün</option><option value="30">30 gün</option></select>
+      <button class="btn primary" id="anew" type="button">Oluştur</button>
+    </div>
+    <div id="newtok" hidden><p class="ok">Token bir kez gösterilir. Şimdi kopyala ve <span class="mono">~/.config/kariyer-sync.env</span> içine <span class="mono">KARIYER_TOKEN=…</span> olarak yaz.</p><div class="secret" id="tokval"></div></div>
+  </section>
+  <section class="card">
+    <h2>Passkeyler</h2>
+    <div class="tblwrap"><table class="tbl" id="creds"></table></div>
+    <div class="row"><input class="txt" id="pname" placeholder="Ad, ör. telefon" maxlength="60" aria-label="Passkey adı"><button class="btn" id="padd" type="button">Bu cihazdan passkey ekle</button></div>
+  </section>
+  <section class="card">
+    <h2>Kayıt</h2>
+    <p class="note">Girişler, başarısız denemeler, agent onayları ve agentların okuduğu araçlar.</p>
+    <div class="tblwrap"><table class="tbl" id="audit"></table></div>
+  </section>
+  <p class="err" id="hata" hidden></p>
+</div>
+<script src="/ortak/config.js"></script>
+<script src="/ortak/ortak.js"></script>
+<script src="/panel/ayarlar.js"></script>
+</body></html>
