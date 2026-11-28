@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://*.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Haftalık Çalışma Kaydı · Eren Özcan</title>
+<meta name="description" content="Eren Özcan'ın DevOps ve yazılım işlerinin haftalık zaman çizelgesi.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/ortak/style.css"></head><body>
+<div class="wrap">
+  <nav class="topnav"><a href="/">← Portfolyo</a><span id="pnav" class="topnav"></span></nav>
+  <header class="top">
+    <div class="who">
+      <h1>Eren Özcan</h1>
+      <p class="muted">Haftalık Çalışma Kaydı</p>
+      <p class="lead">Üzerinde çalıştığım işler, hafta hafta. Çubuğun koyuluğu o haftadaki yoğunluğu, elmaslar kilometre taşlarını gösterir.</p>
+    </div>
+    <div class="controls"><span class="eyebrow">Yakınlaştır · Ctrl+tekerlek</span><span id="zoom" class="controls"></span></div>
+  </header>
+  <div class="layout">
+    <section class="chart" id="chart" aria-label="Zaman çizelgesi"><p class="empty">Yükleniyor…</p></section>
+    <aside class="dossier" id="dossier" aria-live="polite"></aside>
+  </div>
+</div>
+<script src="/ortak/config.js"></script>
+<script src="/ortak/ortak.js"></script>
+<script src="/timeline/zaman.js"></script>
+</body></html>
